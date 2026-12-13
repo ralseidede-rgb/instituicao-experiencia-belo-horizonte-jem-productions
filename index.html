@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#101211">
   <meta name="description" content="A Instituição de Experiência de Belo Horizonte cria ideias, desenvolve projetos e transforma perguntas em descobertas.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="IEBH — Explorar. Criar. Experimentar.">
-  <meta property="og:description" content="Ideias, projetos e experiências criados em Belo Horizonte.">
-  <title>IEBH — Explorar. Criar. Experimentar.</title>
+  <meta property="og:title" content="JEM Productions | Restricted Access">
+  <meta property="og:description" content="Uma experiência institucional da IEBH.">
+  <title>JEM Productions | Restricted Access</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,8 +20,8 @@
       --accent: #c98e69;
       --content: 1120px;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -31,7 +31,10 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
     .skip-link {
       position: absolute;
       z-index: 2;
@@ -52,6 +55,52 @@
       line-height: 1.6;
       text-transform: uppercase;
     }
+    #gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 24px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 35%, rgb(201 142 105 / 9%), transparent 48%);
+    }
+    .gate-panel { width: min(100%, 440px); }
+    .wordmark { color: var(--text); font-size: .8rem; font-weight: 700; letter-spacing: .25em; }
+    .gate-title {
+      margin: 32px 0 16px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: .07em;
+    }
+    .gate-copy { color: var(--muted); line-height: 1.8; }
+    .gate-form { margin-top: 28px; }
+    .gate-input, .gate-button {
+      width: 100%;
+      min-height: 52px;
+      font: inherit;
+    }
+    .gate-input {
+      padding: 14px;
+      border: 1px solid #555;
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+      letter-spacing: .2em;
+    }
+    .gate-input::placeholder { color: var(--muted); opacity: 1; }
+    .gate-button {
+      margin-top: 12px;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: var(--bg);
+      cursor: pointer;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
+    .gate-button:hover { border-color: var(--accent); background: var(--accent); }
+    .gate-message { min-height: 1.4em; color: #e3a09a; font-size: .8rem; }
+    .gate-tag { margin-top: 30px; color: var(--muted); font-size: .68rem; letter-spacing: .2em; }
     .site-header { border-bottom: 1px solid var(--line); }
     .header-inner {
       min-height: 82px;
@@ -60,20 +109,7 @@
       justify-content: space-between;
       gap: 24px;
     }
-    .wordmark {
-      color: var(--text);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-decoration: none;
-    }
-    .header-label {
-      color: var(--muted);
-      font-size: .68rem;
-      letter-spacing: .16em;
-      text-align: right;
-      text-transform: uppercase;
-    }
+    .header-label { color: var(--muted); font-size: .68rem; letter-spacing: .16em; text-align: right; text-transform: uppercase; }
     main { overflow: hidden; }
     .hero {
       min-height: 590px;
@@ -85,20 +121,8 @@
     }
     .hero-content { max-width: 800px; }
     h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-    h1 {
-      max-width: 780px;
-      margin: 22px 0;
-      font-size: clamp(3.2rem, 8vw, 6.8rem);
-      letter-spacing: -.055em;
-      line-height: .98;
-    }
-    .intro {
-      max-width: 620px;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.18rem);
-      line-height: 1.8;
-    }
+    h1 { max-width: 780px; margin: 22px 0; font-size: clamp(3.2rem, 8vw, 6.8rem); letter-spacing: -.055em; line-height: .98; }
+    .intro { max-width: 620px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.8; }
     .text-link {
       display: inline-flex;
       align-items: center;
@@ -114,44 +138,19 @@
     }
     .text-link span { color: var(--accent); font-size: 1.1rem; }
     .section { padding-block: 100px; }
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(180px, .7fr) 1.3fr;
-      gap: 36px;
-      align-items: start;
-      margin-bottom: 48px;
-    }
+    .section-heading { display: grid; grid-template-columns: minmax(180px, .7fr) 1.3fr; gap: 36px; align-items: start; margin-bottom: 48px; }
     h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -.035em; }
     .section-copy { max-width: 580px; margin: 8px 0 0; color: var(--muted); line-height: 1.8; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card {
-      min-height: 245px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
+    .card { min-height: 245px; padding: 28px; border: 1px solid var(--line); background: var(--surface); }
     .card-number { color: var(--accent); font-size: .72rem; letter-spacing: .16em; }
     h3 { margin: 42px 0 12px; font-size: 1.65rem; }
     .card p { max-width: 290px; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.75; }
-    .statement {
-      padding: 50px 0 90px;
-      border-top: 1px solid var(--line);
-    }
+    .statement { padding: 50px 0 90px; border-top: 1px solid var(--line); }
     .statement p:last-child { max-width: 650px; margin: 20px 0 0; color: var(--muted); line-height: 1.8; }
     footer { border-top: 1px solid var(--line); }
-    .footer-inner {
-      min-height: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: .68rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
+    .footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
     .footer-inner p { margin: 0; }
-
     @media (max-width: 700px) {
       .wrap { width: min(100% - 36px, var(--content)); }
       .header-inner { min-height: 72px; }
@@ -165,70 +164,103 @@
       .statement { padding: 38px 0 70px; }
       .footer-inner { min-height: 100px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#inicio" aria-label="IEBH — início">IEBH</a>
-      <span class="header-label">Instituição de Experiência<br>de Belo Horizonte</span>
+  <section id="gate" aria-labelledby="gate-title">
+    <div class="gate-panel">
+      <div class="wordmark">JEM PRODUCTIONS</div>
+      <h1 class="gate-title" id="gate-title">RESTRICTED ACCESS</h1>
+      <p class="gate-copy">Esta área é reservada. Insira a credencial de acesso.</p>
+      <form class="gate-form" id="access-form">
+        <label class="visually-hidden" for="access-code">Credencial de acesso</label>
+        <input class="gate-input" id="access-code" type="password" placeholder="ACCESS CODE" autocomplete="off" required>
+        <button class="gate-button" type="submit">UNLOCK</button>
+      </form>
+      <p class="gate-message" id="gate-message" role="status" aria-live="polite"></p>
+      <p class="gate-tag">SOME THINGS ARE BETTER LEFT HIDDEN.</p>
     </div>
-  </header>
+  </section>
 
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
-      <div class="wrap hero-content">
-        <p class="eyebrow">Ideias em movimento · Belo Horizonte</p>
-        <h1 id="titulo-principal">Explorar.<br>Criar.<br>Experimentar.</h1>
-        <p class="intro">A Instituição de Experiência de Belo Horizonte é dedicada à criação de novas ideias, ao desenvolvimento de conceitos e à realização de experiências.</p>
-        <a class="text-link" href="#atuacao">Conheça nossa atuação <span aria-hidden="true">↘</span></a>
+  <div id="institution" hidden>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <span class="wordmark">IEBH</span>
+        <span class="header-label">Instituição de Experiência<br>de Belo Horizonte</span>
       </div>
-    </section>
-
-    <section class="wrap section" id="atuacao" aria-labelledby="titulo-atuacao">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Nossa abordagem</p>
-          <h2 id="titulo-atuacao">Perguntas que<br>abrem caminhos.</h2>
+    </header>
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <div class="wrap hero-content">
+          <p class="eyebrow">Ideias em movimento · Belo Horizonte</p>
+          <h1 id="titulo-principal">Explorar.<br>Criar.<br>Experimentar.</h1>
+          <p class="intro">A Instituição de Experiência de Belo Horizonte é dedicada à criação de novas ideias, ao desenvolvimento de conceitos e à realização de experiências.</p>
+          <a class="text-link" href="#atuacao">Conheça nossa atuação <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="section-copy">Investigamos possibilidades, desenvolvemos projetos e transformamos perguntas em descobertas. Nosso trabalho combina curiosidade, criação e experimentação.</p>
+      </section>
+      <section class="wrap section" id="atuacao" aria-labelledby="titulo-atuacao">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Nossa abordagem</p>
+            <h2 id="titulo-atuacao">Perguntas que<br>abrem caminhos.</h2>
+          </div>
+          <p class="section-copy">Investigamos possibilidades, desenvolvemos projetos e transformamos perguntas em descobertas. Nosso trabalho combina curiosidade, criação e experimentação.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="card-number">01 — CRIAÇÃO</span>
+            <h3>Novas ideias</h3>
+            <p>Desenvolvimento de ideias, projetos e conceitos originais.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">02 — EXPERIMENTAÇÃO</span>
+            <h3>Possibilidades</h3>
+            <p>Estudo de possibilidades por meio de experiências e testes.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">03 — DESCOBERTA</span>
+            <h3>Novas perspectivas</h3>
+            <p>Exploração de resultados e investigação de novas perspectivas.</p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap statement" aria-labelledby="titulo-registro">
+        <p class="eyebrow" id="titulo-registro">Registro institucional — IEBH</p>
+        <p>Algumas informações sobre nossos projetos não estão disponíveis ao público neste momento.</p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <p>IEBH © 2026 — Instituição de Experiência de Belo Horizonte</p>
+        <p>Uma criação da JEM Productions</p>
       </div>
+    </footer>
+  </div>
 
-      <div class="grid">
-        <article class="card">
-          <span class="card-number">01 — CRIAÇÃO</span>
-          <h3>Novas ideias</h3>
-          <p>Desenvolvimento de ideias, projetos e conceitos originais.</p>
-        </article>
-        <article class="card">
-          <span class="card-number">02 — EXPERIMENTAÇÃO</span>
-          <h3>Possibilidades</h3>
-          <p>Estudo de possibilidades por meio de experiências e testes.</p>
-        </article>
-        <article class="card">
-          <span class="card-number">03 — DESCOBERTA</span>
-          <h3>Novas perspectivas</h3>
-          <p>Exploração de resultados e investigação de novas perspectivas.</p>
-        </article>
-      </div>
-    </section>
+  <style>
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  </style>
+  <script>
+    const accessForm = document.getElementById('access-form');
+    const accessCode = document.getElementById('access-code');
+    const gateMessage = document.getElementById('gate-message');
+    const gate = document.getElementById('gate');
+    const institution = document.getElementById('institution');
 
-    <section class="wrap statement" aria-labelledby="titulo-registro">
-      <p class="eyebrow" id="titulo-registro">Registro institucional — IEBH</p>
-      <p>Algumas informações sobre nossos projetos não estão disponíveis ao público neste momento.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <p>IEBH © 2026 — Instituição de Experiência de Belo Horizonte</p>
-      <p>Uma criação da JEM Productions</p>
-    </div>
-  </footer>
+    accessForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (accessCode.value === 'realwiltch0') {
+        gate.hidden = true;
+        institution.hidden = false;
+        document.title = 'IEBH — Explorar. Criar. Experimentar.';
+        document.getElementById('titulo-principal').focus();
+      } else {
+        gateMessage.textContent = 'CREDENCIAL INVÁLIDA. TENTE NOVAMENTE.';
+        accessCode.focus();
+      }
+    });
+  </script>
 </body>
 </html>
